@@ -2,7 +2,7 @@ class Solution
 {
     public int findPairs(int[] nums, int k) 
     {
-        Arrays.sort(nums);
+       /* Arrays.sort(nums);
         int left =0,right = 1;
         int count = 0;
 
@@ -36,5 +36,35 @@ class Solution
         }
             
             return count;
+            */
+          
+          Set <Integer> set = new HashSet<>();
+          int n = nums.length;
+          for(int x:nums)
+          {
+            set.add(x);
+          }  
+          if (k==0)
+          {
+            int count=0;
+             Map <Integer,Integer> map = new HashMap<>();
+             for(int x :nums)
+             {
+                map.put(x,map.getOrDefault(x,0)+1);
+                
+             }
+             for(int x:map.values())
+             {
+                if(x!=1) count++;
+             }
+             return count;
+          }
+          int count=0;
+          for(int x:set)
+          {
+             if(set.contains(x+k)) count++;
+          }
+
+          return count;
     }
 }
