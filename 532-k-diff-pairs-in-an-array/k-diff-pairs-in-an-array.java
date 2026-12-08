@@ -62,7 +62,7 @@ class Solution
           int count=0;
           for(int x:set)
           {
-             if(set.contains(x+k)) count++;
+             if(set.contains(x-k)) count++;
           }
 
           return count;
