@@ -7,44 +7,34 @@ class Solution {
 
          for(int i=0;i<m;i++)
          {
-            int left = n-2;
+            int left = n-1;
             int right = n-1;
             
 
             while(left>=0)
             {
-                while(right>=0 && boxGrid[i][right] == '*')
-              {
-                 left--;
-                right--;
-              }
-               if(left<0) break;
-                if(boxGrid[i][left] == '*')
-                {
-                    left-=2;
-                    right=left+1;
-                }
-                else if(left<right-1 && boxGrid[i][right] == '#') right--;
-                else if(boxGrid[i][left]=='.')
+                
+                if(boxGrid[i][left]=='*')
                 {
                     left--;
+                    right=left;
                 }
-               
-                else if(boxGrid[i][left] == '#' && boxGrid[i][right] == '.')
+                else if(boxGrid[i][right] == '#')
                 {
-                    boxGrid[i][left] ='.';
-                    boxGrid[i][right]= '#';
-                    left--;
                     right--;
-
+                    left--;
+                }
+                else if(boxGrid[i][left] == '.')
+                {
+                    left--;
                 }
                 else
                 {
+                    boxGrid[i][left] = '.';
+                    boxGrid[i][right] = '#';
                     left--;
                     right--;
-
                 }
-                
 
             }
          }
