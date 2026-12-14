@@ -24,8 +24,7 @@ class Solution {
               if(max_cap==14)  System.out.println(count);
            }
            if(sum!=0) count++;
-           //System.out.println(count);
-            //System.out.println(max_cap);
+           
            
 
            if(count>days)
@@ -38,6 +37,6 @@ class Solution {
            }
         }
 
-         return right;
+         return left;
     }
 }
