@@ -29,8 +29,7 @@ class Solution {
 
                 
             }
-             max=Math.max(max,sum);
-             if(c==k) min=Math.min(min,max);
+           
 
             if(c>k) l=mid+1;
             else r=mid-1;
