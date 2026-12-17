@@ -13,7 +13,7 @@ class Solution {
         {
             int mid = l+(r-l)/2;
             int sum=0,c=1;
-            int max=0;
+           
             for(int i=0;i<n;i++)
             {
                 if(sum+nums[i] <= mid)
@@ -22,7 +22,7 @@ class Solution {
                 }
                 else
                 {
-                   max=Math.max(max,sum);
+                   
                    sum=nums[i];
                    c++;
                 }
